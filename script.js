@@ -28,6 +28,14 @@ document.addEventListener('keydown', (event) => {
     }
 });
 
+document.addEventListener('click', (event) => {
+    if (!navMenu || !mobileMenu) return;
+    if (!navMenu.classList.contains('active')) return;
+    if (navbar && !navbar.contains(event.target)) {
+        closeMobileMenu();
+    }
+});
+
 // Sticky header shadow on scroll
 window.addEventListener('scroll', () => {
     if (!navbar) return;
