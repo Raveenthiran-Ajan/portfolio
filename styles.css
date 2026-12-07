@@ -93,6 +93,7 @@ header.scrolled {
 }
 
 .nav-content {
+    position: relative;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -769,15 +770,17 @@ footer {
 
     .nav-menu {
         position: absolute;
-        top: calc(100% + 0.5rem);
-        left: 1rem;
-        right: 1rem;
+        top: calc(100% + 0.75rem);
+        right: 2rem;
+        left: auto;
+        width: 220px;
+        max-width: calc(100vw - 2rem);
         background: rgba(17, 34, 64, 0.96);
         backdrop-filter: blur(16px);
         -webkit-backdrop-filter: blur(16px);
         border: 1px solid var(--border-subtle);
         border-radius: 14px;
-        padding: 0.75rem;
+        padding: 0.5rem;
         flex-direction: column;
         align-items: stretch;
         gap: 0;
@@ -785,15 +788,16 @@ footer {
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
-        transform: translateY(-10px);
-        transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+        transform-origin: top right;
+        transform: translateY(-8px) scale(0.96);
+        transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
     }
 
     .nav-menu.active {
         opacity: 1;
         visibility: visible;
         pointer-events: auto;
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
     }
 
     .nav-menu ul {
