@@ -23,6 +23,8 @@
 
 html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 body {
@@ -31,6 +33,7 @@ body {
     color: var(--text-primary);
     line-height: 1.65;
     overflow-x: hidden;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -93,7 +96,6 @@ header.scrolled {
 }
 
 .nav-content {
-    position: relative;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -770,34 +772,34 @@ footer {
 
     .nav-menu {
         position: absolute;
-        top: calc(100% + 0.75rem);
-        right: 2rem;
-        left: auto;
-        width: 220px;
-        max-width: calc(100vw - 2rem);
-        background: rgba(17, 34, 64, 0.96);
+        top: 100%;
+        left: 0;
+        right: 0;
+        width: 100%;
+        background: rgba(10, 25, 47, 0.97);
         backdrop-filter: blur(16px);
         -webkit-backdrop-filter: blur(16px);
-        border: 1px solid var(--border-subtle);
-        border-radius: 14px;
-        padding: 0.5rem;
+        border-top: 1px solid var(--border-subtle);
+        border-bottom: 1px solid var(--border-subtle);
+        padding: 0 1.5rem;
         flex-direction: column;
         align-items: stretch;
         gap: 0;
         box-shadow: 0 20px 40px -12px rgba(2, 12, 27, 0.85);
+        max-height: 0;
+        overflow: hidden;
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
-        transform-origin: top right;
-        transform: translateY(-8px) scale(0.96);
-        transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+        transition: max-height 0.3s ease, opacity 0.25s ease, padding 0.3s ease, visibility 0.3s ease;
     }
 
     .nav-menu.active {
+        max-height: 360px;
+        padding: 0.75rem 1.5rem 1.25rem;
         opacity: 1;
         visibility: visible;
         pointer-events: auto;
-        transform: translateY(0) scale(1);
     }
 
     .nav-menu ul {
@@ -809,7 +811,7 @@ footer {
 
     .nav-menu a {
         width: 100%;
-        padding: 0.8rem 1rem;
+        padding: 0.85rem 1rem;
         border-radius: 8px;
         justify-content: flex-start;
     }
