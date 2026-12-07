@@ -1,59 +1,87 @@
-// Mobile Menu Toggle
+const navbar = document.getElementById('navbar');
 const mobileMenu = document.getElementById('mobile-menu');
 const navMenu = document.querySelector('.nav-menu');
+const navLinks = document.querySelectorAll('.nav-menu a[href^="#"]');
 
-if (mobileMenu) {
+function closeMobileMenu() {
+    if (!navMenu || !mobileMenu) return;
+    navMenu.classList.remove('active');
+    mobileMenu.classList.remove('active');
+    mobileMenu.setAttribute('aria-expanded', 'false');
+}
+
+if (mobileMenu && navMenu) {
     mobileMenu.addEventListener('click', () => {
-        navMenu.classList.toggle('active');
-        mobileMenu.classList.toggle('active');
+        const isOpen = navMenu.classList.toggle('active');
+        mobileMenu.classList.toggle('active', isOpen);
+        mobileMenu.setAttribute('aria-expanded', String(isOpen));
     });
 }
 
-// Close mobile menu when clicking a link
 document.querySelectorAll('.nav-menu a').forEach(link => {
-    link.addEventListener('click', () => {
-        navMenu.classList.remove('active');
-        mobileMenu.classList.remove('active');
-    });
+    link.addEventListener('click', closeMobileMenu);
 });
 
-// Scroll Animations
-const observerOptions = {
-    root: null,
-    rootMargin: '0px',
-    threshold: 0.1
-};
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+        closeMobileMenu();
+    }
+});
 
-const observer = new IntersectionObserver((entries, observer) => {
+// Sticky header shadow on scroll
+window.addEventListener('scroll', () => {
+    if (!navbar) return;
+    navbar.classList.toggle('scrolled', window.scrollY > 20);
+}, { passive: true });
+
+// Reveal animations
+const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
             entry.target.classList.add('show');
-            observer.unobserve(entry.target); // Only animate once
+            observer.unobserve(entry.target);
         }
     });
-}, observerOptions);
-
-document.querySelectorAll('.hidden').forEach((el) => {
-    observer.observe(el);
+}, {
+    threshold: 0.12,
+    rootMargin: '0px 0px -40px 0px'
 });
 
-// Smooth Scroll for Anchor Links (Optional, as CSS scroll-behavior handles most)
+document.querySelectorAll('.reveal').forEach(el => {
+    revealObserver.observe(el);
+});
+
+// Active section highlight in navbar
+const sections = document.querySelectorAll('main section[id]');
+const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const activeId = `#${entry.target.id}`;
+        navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === activeId);
+        });
+    });
+}, {
+    threshold: 0.4
+});
+
+sections.forEach(section => sectionObserver.observe(section));
+
+// Smooth scroll with header offset
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
+    anchor.addEventListener('click', function (event) {
         const targetId = this.getAttribute('href');
+        if (!targetId || targetId === '#') return;
         const targetElement = document.querySelector(targetId);
+        if (!targetElement) return;
 
-        if (targetElement) {
-            // Account for fixed header
-            const headerOffset = 80;
-            const elementPosition = targetElement.getBoundingClientRect().top;
-            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+        event.preventDefault();
+        const headerOffset = navbar ? navbar.offsetHeight + 12 : 80;
+        const offsetPosition = targetElement.getBoundingClientRect().top + window.scrollY - headerOffset;
 
-            window.scrollTo({
-                top: offsetPosition,
-                behavior: "smooth"
-            });
-        }
+        window.scrollTo({
+            top: offsetPosition,
+            behavior: 'smooth'
+        });
     });
 });

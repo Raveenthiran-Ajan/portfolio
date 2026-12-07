@@ -4,27 +4,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Raveenthiran Ajan - Portfolio</title>
+    <title>Raveenthiran Ajan — Full-Stack Developer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
 
-    <div class="background-glow"></div>
+    <div class="ambient-glow ambient-glow--top"></div>
+    <div class="ambient-glow ambient-glow--bottom"></div>
 
     <header id="navbar">
         <div class="container nav-content">
-            <a href="#hero" class="logo">Raveenthiran<span class="accent">.</span></a>
-            <div class="menu-toggle" id="mobile-menu">
+            <a href="#hero" class="logo">
+                <span class="logo-mark">RA</span>
+                <span class="logo-text">Raveenthiran Ajan</span>
+            </a>
+
+            <button class="menu-toggle" id="mobile-menu" aria-label="Toggle navigation menu" aria-expanded="false">
                 <span class="bar"></span>
                 <span class="bar"></span>
                 <span class="bar"></span>
-            </div>
-            <nav class="nav-menu">
+            </button>
+
+            <nav class="nav-menu" aria-label="Primary navigation">
                 <ul>
                     <li><a href="#about">About</a></li>
                     <li><a href="#skills">Skills</a></li>
@@ -35,178 +41,197 @@
         </div>
     </header>
 
-    <section id="hero" class="hero-section">
-        <div class="container hero-container">
-            <div class="hero-text hidden">
-                <span class="greeting">Hello, I'm</span>
-                <h1>Raveenthiran Ajan</h1>
-                <h2>Full-Stack Developer</h2>
-                <p>Building digital experiences with modern technologies. Passionate about creating intuitive and
-                    dynamic user interfaces.</p>
-                <div class="cta-buttons">
-                    <a href="#contact" class="btn primary-btn">Get in Touch</a>
-                    <a href="#projects" class="btn secondary-btn">View Projects</a>
+    <main>
+        <section id="hero" class="hero-section">
+            <div class="container hero-container">
+                <div class="hero-text reveal">
+                    <span class="greeting">Hello, I'm</span>
+                    <h1>Raveenthiran Ajan</h1>
+                    <h2 class="hero-role">Full-Stack Developer</h2>
+                    <p>
+                        Crafting fast, intuitive web &amp; mobile experiences with clean architecture,
+                        responsive interfaces, and reliable back-end systems.
+                    </p>
+                    <div class="cta-buttons">
+                        <a href="#projects" class="btn primary-btn">
+                            <span>Explore Projects</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#contact" class="btn secondary-btn">Get in Touch</a>
+                    </div>
                 </div>
-            </div>
-            <div class="hero-visual hidden delay-200">
-                <div class="blob"></div>
-                <!-- Placeholder for hero image if available, or abstract visual -->
-                <!-- <img src="your-photo.jpg" alt="Raveenthiran Ajan" class="hero-img"> -->
-            </div>
-        </div>
-    </section>
 
-    <section id="about" class="content-section">
-        <div class="container">
-            <h2 class="section-title hidden">About Me</h2>
-            <div class="about-content hidden delay-200">
-                <p>I am a passionate developer with a knack for solving complex problems. My journey in tech has been
-                    driven by curiosity and a desire to build things that make a difference. I specialize in building
-                    responsive web applications and have a strong foundation in both front-end and back-end
-                    technologies.</p>
-                <div class="stats-grid">
-                    <div class="stat-item">
-                        <span class="stat-number">5+</span>
-                        <span class="stat-label">Years Experience</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">20+</span>
-                        <span class="stat-label">Projects Completed</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">100%</span>
-                        <span class="stat-label">Client Satisfaction</span>
+                <div class="hero-visual reveal delay-200">
+                    <div class="portrait-frame">
+                        <div class="blob"></div>
+                        <div class="portrait-card">
+                            <img src="ajan.png" alt="Raveenthiran Ajan" class="hero-img">
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="skills" class="content-section">
-        <div class="container">
-            <h2 class="section-title hidden">My Skills</h2>
-            <div class="skills-grid hidden delay-200">
-                <div class="skill-card">
-                    <i class="fa-brands fa-js"></i>
-                    <h3>JavaScript</h3>
+        <section id="about" class="content-section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2 class="section-title">About Me</h2>
                 </div>
-                <div class="skill-card">
-                    <i class="fa-brands fa-react"></i>
-                    <h3>React</h3>
-                </div>
-                <div class="skill-card">
-                    <i class="fa-brands fa-node"></i>
-                    <h3>Node.js</h3>
-                </div>
-                <div class="skill-card">
-                    <i class="fa-brands fa-python"></i>
-                    <h3>Python</h3>
-                </div>
-                <div class="skill-card">
-                    <i class="fa-brands fa-html5"></i>
-                    <h3>HTML5</h3>
-                </div>
-                <div class="skill-card">
-                    <i class="fa-brands fa-css3-alt"></i>
-                    <h3>CSS3</h3>
-                </div>
-                <div class="skill-card">
-                    <i class="fa-solid fa-database"></i>
-                    <h3>SQL</h3>
-                </div>
-                <div class="skill-card">
-                    <i class="fa-brands fa-git-alt"></i>
-                    <h3>Git</h3>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <section id="projects" class="content-section">
-        <div class="container">
-            <h2 class="section-title hidden">Featured Projects</h2>
-            <div class="project-grid">
-                <div class="project-card hidden delay-100">
-                    <div class="project-img-wrapper">
-                        <img src="project1-img.jpg" alt="Project 1"
-                            onerror="this.src='https://via.placeholder.com/400x250/1a1a1a/333?text=Project+1'">
-                    </div>
-                    <div class="project-info">
-                        <h3>E-Commerce Platform</h3>
-                        <p>A full-featured online store with cart functionality and payment gateway integration.</p>
-                        <div class="tech-stack">
-                            <span>React</span>
-                            <span>Node.js</span>
-                            <span>MongoDB</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" target="_blank"><i class="fa-brands fa-github"></i> Code</a>
-                            <a href="#" target="_blank"><i class="fa-solid fa-external-link-alt"></i> Demo</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card hidden delay-200">
-                    <div class="project-img-wrapper">
-                        <img src="project2-img.jpg" alt="Project 2"
-                            onerror="this.src='https://via.placeholder.com/400x250/1a1a1a/333?text=Project+2'">
-                    </div>
-                    <div class="project-info">
-                        <h3>Task Management App</h3>
-                        <p>A productivity tool to organize tasks, set reminders, and collaborate with teams.</p>
-                        <div class="tech-stack">
-                            <span>Vue.js</span>
-                            <span>Firebase</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" target="_blank"><i class="fa-brands fa-github"></i> Code</a>
-                            <a href="#" target="_blank"><i class="fa-solid fa-external-link-alt"></i> Demo</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card hidden delay-300">
-                    <div class="project-img-wrapper">
-                        <img src="project3-img.jpg" alt="Project 3"
-                            onerror="this.src='https://via.placeholder.com/400x250/1a1a1a/333?text=Project+3'">
-                    </div>
-                    <div class="project-info">
-                        <h3>Portfolio Website</h3>
-                        <p>A modern, responsive portfolio website showcasing skills and projects.</p>
-                        <div class="tech-stack">
-                            <span>HTML</span>
-                            <span>CSS</span>
-                            <span>JS</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="#" target="_blank"><i class="fa-brands fa-github"></i> Code</a>
-                            <a href="#" target="_blank"><i class="fa-solid fa-external-link-alt"></i> Demo</a>
+                <div class="about-layout">
+                    <div class="about-text-card reveal delay-100">
+                        <p class="lead-paragraph">
+                            I am a passionate developer with a knack for solving complex problems and turning ideas into
+                            polished, production-ready software.
+                        </p>
+                        <p>
+                            My journey in tech has been driven by curiosity and a desire to build things that make a
+                            measurable difference. I specialize in responsive web applications and have a strong
+                            foundation across both front-end interfaces and back-end APIs.
+                        </p>
+                        <div class="about-highlights">
+                            <div class="highlight-item">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                <div>
+                                    <h4>UI Engineering</h4>
+                                    <p>Accessible, responsive layouts with crisp motion and visual hierarchy.</p>
+                                </div>
+                            </div>
+                            <div class="highlight-item">
+                                <i class="fa-solid fa-server"></i>
+                                <div>
+                                    <h4>Full-Stack Systems</h4>
+                                    <p>Scalable APIs, clean data models, and end-to-end delivery.</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="contact" class="content-section">
-        <div class="container contact-content hidden">
-            <h2 class="section-title">Let's Connect</h2>
-            <p>I'm always open to discussing new projects, creative ideas, or opportunities to be part of your visions.
-            </p>
-            <a href="mailto:rjajanajan@gmail.com" class="btn primary-btn large-btn"><i class="fa-solid fa-envelope"></i>
-                Say Hello</a>
-            <div class="social-links">
-                <a href="https://github.com/yourusername" target="_blank" aria-label="GitHub"><i
-                        class="fa-brands fa-github"></i></a>
-                <a href="https://linkedin.com/in/yourprofile" target="_blank" aria-label="LinkedIn"><i
-                        class="fa-brands fa-linkedin"></i></a>
-                <a href="https://twitter.com/yourusername" target="_blank" aria-label="Twitter"><i
-                        class="fa-brands fa-twitter"></i></a>
+        <section id="skills" class="content-section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2 class="section-title">My Skills</h2>
+                </div>
+
+                <div class="skills-grid reveal delay-100">
+                    <div class="skill-card">
+                        <div class="skill-icon"><i class="fa-brands fa-js"></i></div>
+                        <h3>JavaScript</h3>
+                        <span class="skill-meta">Frontend &amp; Logic</span>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon"><i class="fa-brands fa-react"></i></div>
+                        <h3>React</h3>
+                        <span class="skill-meta">UI Architecture</span>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon"><i class="fa-brands fa-node"></i></div>
+                        <h3>Node.js</h3>
+                        <span class="skill-meta">Backend &amp; APIs</span>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon"><i class="fa-brands fa-python"></i></div>
+                        <h3>Python</h3>
+                        <span class="skill-meta">Automation &amp; Data</span>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon"><i class="fa-brands fa-html5"></i></div>
+                        <h3>HTML5</h3>
+                        <span class="skill-meta">Semantic Markup</span>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon"><i class="fa-brands fa-css3-alt"></i></div>
+                        <h3>CSS3</h3>
+                        <span class="skill-meta">Modern Layouts</span>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon"><i class="fa-solid fa-database"></i></div>
+                        <h3>SQL</h3>
+                        <span class="skill-meta">Relational Data</span>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-icon"><i class="fa-brands fa-git-alt"></i></div>
+                        <h3>Git</h3>
+                        <span class="skill-meta">Version Control</span>
+                    </div>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <section id="projects" class="content-section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2 class="section-title">Featured Projects</h2>
+                </div>
+
+                <div class="project-grid">
+                    <article class="project-card project-card--featured reveal delay-100">
+                        <div class="project-media project-media--mockup">
+                            <img src="mockups/home.webp" alt="Pockitry Personal Finance App Mockup">
+                        </div>
+                        <div class="project-info">
+                            <span class="project-category">Featured App</span>
+                            <h3>Pockitry</h3>
+                            <p>
+                                A personal finance and expense tracking app featuring real-time balance insights,
+                                monthly budgets, spending breakdowns, and a clean dark-mode ledger.
+                            </p>
+                            <div class="tech-stack">
+                                <span>React Native</span>
+                                <span>TypeScript</span>
+                                <span>SQLite</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/Raveenthiran-Ajan/Pockitry" target="_blank" rel="noopener noreferrer">
+                                    <i class="fa-brands fa-github"></i>
+                                    <span>Code</span>
+                                </a>
+                                <a href="https://pockitry.pages.dev/" target="_blank" rel="noopener noreferrer">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                    <span>Demo</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="content-section">
+            <div class="container">
+                <div class="contact-card reveal">
+                    <h2 class="section-title contact-title">Let's Connect</h2>
+                    <p>
+                        I'm always open to discussing new projects, creative ideas, or opportunities
+                        to be part of your vision.
+                    </p>
+                    <a href="https://mail.google.com/mail/?view=cm&to=rjajanajan@gmail.com" target="_blank" rel="noopener noreferrer" class="btn primary-btn large-btn">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>Say Hello</span>
+                    </a>
+
+                    <div class="social-links">
+                        <a href="https://github.com/Raveenthiran-Ajan" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/ajan-raveenthiran11" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                            <i class="fa-brands fa-linkedin"></i>
+                        </a>
+                        <a href="https://wa.me/+94778509513" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <footer>
-        <div class="container">
-            <p>&copy; 2025 Raveenthiran Ajan. Built with <i class="fa-solid fa-heart accent"></i></p>
+        <div class="container footer-content">
+            <p>&copy; 2026 Raveenthiran Ajan</p>
         </div>
     </footer>
 
